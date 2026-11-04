@@ -1,0 +1,141 @@
+backend:
+  name: github
+  repo: ВЛАДЕЛЕЦ/РЕПОЗИТОРИЙ            # например: ivanov/mesto-site
+  branch: main
+  base_url: https://ВАШ-ПРОВАЙДЕР.vercel.app   # OAuth-провайдер из шага 6
+
+media_folder: "src/images"   # куда CMS кладёт файлы в репозитории
+public_folder: "images"      # относительный URL: работает с любым доменом и подпапкой
+
+collections:
+  - name: "site"
+    label: "Содержимое сайта"
+    description: "Все тексты, ссылки и фотографии сайта MESTO"
+    editor:
+      preview: false
+    files:
+      - name: "content"
+        label: "Контент главной страницы"
+        file: "src/_data/site.yml"
+        fields:
+          - name: "meta"
+            label: "SEO (title и description)"
+            widget: "object"
+            fields:
+              - { name: "title", label: "Title страницы", widget: "string" }
+              - { name: "description", label: "Meta description", widget: "text" }
+
+                    - name: "hero"
+            label: "Первый экран"
+            widget: "object"
+            fields:
+              - { name: "logo", label: "Логотип", widget: "image" }
+              - { name: "logo_alt", label: "Alt-текст логотипа", widget: "string" }
+              - { name: "slogan", label: "Слоган", widget: "string" }
+              - { name: "subtitle", label: "Подзаголовок", widget: "string" }
+              - { name: "telegram_url", label: "Ссылка кнопки Telegram", widget: "string" }
+              - { name: "phone_href", label: "Телефон (tel:)", widget: "string" }
+
+          - name: "portfolio"
+            label: "Портфолио"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Заголовок H2", widget: "string" }
+              - { name: "text", label: "Описание", widget: "text" }
+              - { name: "all_works_url", label: "Ссылка кнопки «Все работы»", widget: "string" }
+              - { name: "discuss_url", label: "Ссылка кнопки «Обсудить мою идею»", widget: "string" }
+              - name: "items"
+                label: "Фотографии работ"
+                widget: "list"
+                summary: "{{fields.alt}}"
+                fields:
+                  - { name: "image", label: "Фото работы", widget: "image" }
+                  - { name: "alt", label: "Alt-текст", widget: "string" }
+
+                    - name: "master"
+            label: "О мастере"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Имя (H2)", widget: "string" }
+              - { name: "role", label: "Роль (H3)", widget: "string" }
+              - { name: "text", label: "Текст", widget: "text" }
+              - { name: "photo", label: "Фото мастера (путь)", widget: "string", default: "dima/D.png" }
+              - { name: "photo_alt", label: "Alt-текст фото", widget: "string" }
+              - { name: "telegram_url", label: "Ссылка кнопки «Связаться»", widget: "string" }
+
+          - name: "steps"
+            label: "Как записаться (3 шага)"
+            widget: "list"
+            summary: "Шаг {{fields.number}}: {{fields.title}}"
+            fields:
+              - { name: "number", label: "Номер шага", widget: "string" }
+              - { name: "title", label: "Заголовок шага", widget: "string" }
+              - { name: "text", label: "Текст шага", widget: "text" }
+
+          - name: "price"
+            label: "Стоимость"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Заголовок H2", widget: "string" }
+              - { name: "text", label: "Текст", widget: "text" }
+              - { name: "telegram_url", label: "Ссылка кнопки", widget: "string" }
+
+                   - name: "faq"
+            label: "Частые вопросы (аккордеон)"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Заголовок H2", widget: "string" }
+              - name: "items"
+                label: "Вопросы и ответы"
+                widget: "list"
+                summary: "{{fields.question}}"
+                fields:
+                  - { name: "question", label: "Вопрос", widget: "string" }
+                  - { name: "answer", label: "Ответ", widget: "text" }
+                    label: "Куда ведёт кнопка"
+                    widget: "select"
+                    options:
+                      - { label: "Раздел «Стоимость»", value: "#price" }
+                      - { label: "Раздел «Контакты»", value: "#contacts" }
+                      - { label: "Раздел «Портфолио»", value: "#portfolio" }
+                      - { label: "Раздел «Мастер»", value: "#master" }
+                      - { label: "Раздел «Студия»", value: "#studio" }
+
+          - name: "studio"
+            label: "То самое MESTO (галерея)"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Заголовок H2", widget: "string" }
+              - { name: "caption", label: "Подпись под галереей", widget: "string" }
+              - { name: "hint", label: "Подсказка", widget: "string" }
+              - name: "items"
+                label: "Фото студии (отметьте одно как крупное)"
+                widget: "list"
+                summary: "{{fields.alt}}"
+                fields:
+                  - { name: "image", label: "Фото", widget: "image" }
+                  - { name: "alt", label: "Alt-текст", widget: "string" }
+                  - { name: "big", label: "Крупная плитка", widget: "boolean", default: false }
+
+          - name: "contacts"
+            label: "Контакты"
+            widget: "object"
+            fields:
+              - { name: "heading", label: "Заголовок H2", widget: "string" }
+              - { name: "address", label: "Адрес", widget: "text" }
+              - { name: "phone_display", label: "Телефон (отображение)", widget: "string" }
+              - { name: "phone_href", label: "Телефон (tel:)", widget: "string" }
+              - { name: "hours", label: "Часы работы", widget: "string" }
+              - name: "socials"
+                label: "Соцсети"
+                widget: "list"
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: "name", label: "Название", widget: "string" }
+                  - { name: "url", label: "Ссылка", widget: "string" }
+
+          - name: "footer"
+            label: "Подвал"
+            widget: "object"
+            fields:
+              - { name: "copyright", label: "Копирайт", widget: "string" }
