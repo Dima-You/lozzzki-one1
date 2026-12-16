@@ -1,1 +1,0 @@
-# mesto-tattoo-studio
